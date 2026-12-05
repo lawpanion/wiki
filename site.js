@@ -1,7 +1,7 @@
 (function(){var cs=document.createElement('script');cs.src='https://student.techdom.app/clerk.js';cs.defer=true;document.head.appendChild(cs);var an=document.createElement('script');an.src='https://student.techdom.app/announce.js';an.defer=true;document.head.appendChild(an)})();
 (function(){var b=document.getElementById('hb');if(!b)return;var h=b.parentNode;function c(){h.classList.remove('open');b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});document.addEventListener('click',function(e){if(!h.contains(e.target))c()});})();
 function lcSearch(box,SITE,API){if(!box)return;var D=null,P=null;
-var PAGES=[['AI Tutor',SITE+'/ai-tutor.html'],['Courses',SITE+'/courses.html'],['Legislation',SITE+'/legislation.html'],['Decided Cases',SITE+'/decided-cases.html'],['Publications',SITE+'/publications.html'],['Write an article',SITE+'/write.html'],['About Law Companion',SITE+'/about.html'],['Login / Sign up',SITE+'/login.html'],['My dashboard',API+'/account'],['Plans and prices',API+'/subscribe'],['Search decided cases',API+'/screen/decided?web=1'],['Open the AI Tutor',API+'/screen/assistant?web=1']];
+var PAGES=[['AI Tutor',SITE+'/ai-tutor.html'],['Courses',SITE+'/courses.html'],['Legislation',SITE+'/legislation.html'],['Decided Cases',SITE+'/decided-cases.html'],['Publications',SITE+'/publications.html'],['Write an article',SITE+'/write.html'],['About LexSolu',SITE+'/about.html'],['Login / Sign up',SITE+'/login.html'],['My dashboard',API+'/account'],['Plans and prices',API+'/subscribe'],['Search decided cases',API+'/screen/decided?web=1'],['Open the AI Tutor',API+'/screen/assistant?web=1']];
 var inp=document.createElement('input');inp.type='search';inp.placeholder='Search courses, statutes, cases, articles...';inp.setAttribute('aria-label','Search');inp.autocomplete='off';
 var res=document.createElement('div');res.className='sres';res.hidden=true;box.appendChild(inp);box.appendChild(res);
 function load(){if(P)return P;var out=[];P=Promise.all([fetch(API+'/catalog').then(function(r){return r.json()}).then(function(j){(j.notes||[]).forEach(function(p){if(p.link&&(p.category==='course'||p.category==='legislation'))out.push([p.category==='course'?'Courses':'Legislation',p.title,p.link])})}).catch(function(){}),fetch(SITE+'/posts.json').then(function(r){return r.json()}).then(function(L){(L||[]).forEach(function(a){out.push(['Articles',a.t,SITE+'/posts/'+a.s+'.html',(a.x||'')])})}).catch(function(){})]).then(function(){PAGES.forEach(function(p){out.push(['Pages',p[0],p[1]])});D=out});return P}
@@ -58,7 +58,7 @@ function nextOk(){var m=/[?&]next=([^&]+)/.exec(location.search),v=m?decodeURICo
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-corr]'):null;if(!b)return;
   if(!tok()){info('Log in to suggest a correction','You need to be logged in to send a correction.','Log in',function(){location.href=base+'login.html'});return}
   var id=b.getAttribute('data-corr');
-  modal(function(m,close){m.appendChild(el('h3',null,'Suggest a correction'));m.appendChild(el('p',null,'Say what is wrong and what it should say. The Law Companion team will review it.'));
+  modal(function(m,close){m.appendChild(el('h3',null,'Suggest a correction'));m.appendChild(el('p',null,'Say what is wrong and what it should say. The LexSolu team will review it.'));
     var ta=el('textarea');ta.rows=5;ta.maxLength=500;m.appendChild(ta);var row=el('div','row'),s=el('button','btn','Send'),c=el('button','btn alt','Cancel');c.onclick=close;
     s.onclick=function(){s.disabled=true;call('/wiki/correction','POST',{id:id,note:ta.value}).then(function(j){s.disabled=false;if(j.login||j._s===401){setTok('');close();toast('Please log in again.',true);return}if(!j.ok){toast(j.error||'Could not send.',true);return}close();toast('Thank you. Your suggestion was sent.')})};
     row.appendChild(s);row.appendChild(c);m.appendChild(row)})});
@@ -131,7 +131,7 @@ if(page==='write'){
   function done(sub){
     if(sub){try{localStorage.removeItem('lcDraft')}catch(e){}setId('');
       T.value='';TG.value='';E.innerHTML='';$('ecat').value='';$('etm').checked=false;count();
-      info('Sent for review','Your post is with the Law Companion team. We aim to review within 48 hours. When it is gazetted you will get a message in the app with its link. You can follow its status under My posts.','See my posts',function(){location.href=base+'myposts.html'})}
+      info('Sent for review','Your post is with the LexSolu team. We aim to review within 48 hours. When it is gazetted you will get a message in the app with its link. You can follow its status under My posts.','See my posts',function(){location.href=base+'myposts.html'})}
     else toast('Draft saved. Drafts are kept for 7 days.')}
   $('esave').onclick=function(){if(T.value.trim().length<1){toast('Add a title first.',true);return}
     call('/wiki/save','POST',payload(false)).then(function(j){if(j.login||j._s===401){setTok('');toast('Please log in again.',true);setTimeout(function(){location.href=base+'login.html?next=write.html'},900);return}if(!j.ok){toast(j.error||'Could not save.',true);return}if(j.id)setId(j.id);done(false)})};
