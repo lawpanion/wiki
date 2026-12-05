@@ -3,4 +3,4 @@ Allow: /
 Disallow: /login.html
 Disallow: /write.html
 Disallow: /myposts.html
-Sitemap: https://lawcompanion.techdom.app/sitemap.xml
+Sitemap: https://lexsolu.techdom.app/sitemap.xml
